@@ -1,0 +1,8 @@
+#!name=中国移动 · 签到提醒
+#!desc=每天按设备本地时间提醒，签到需手动完成。无需解密流量。
+#!system=ios
+#!arguments=hour:8,minute:10,open_page:false
+#!arguments-desc=hour 填 0–23，minute 填 0–59。open_page 填 true 可在点击通知时尝试打开活动网页，默认 false。请在中国移动 App 确认签到结果。
+
+[Script]
+cmcc_daily_reminder = type=cron,cronexp="{{{minute}}} {{{hour}}} * * *",wake-system=true,timeout=5,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/cmcc-reminder/main/remind.js,argument="{{{open_page}}}"
